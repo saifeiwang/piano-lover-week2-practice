@@ -16,4 +16,7 @@
 -- | Entire townhouse                    | 3588     | 2021-10-17                 |
 -- | Entire villa                        | 75       | 2021-10-12                 |
 
-
+SELECT COUNT(reviews.id), property_type, MAX (date_reviewed)
+FROM reviews INNER JOIN listings ON reviews.listing_id = listings.id
+GROUP BY property_type
+ORDER BY property_type;

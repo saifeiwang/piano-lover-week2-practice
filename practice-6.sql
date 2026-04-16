@@ -15,4 +15,6 @@
 -- | Brighton Park          | 678      |
 -- | Burnside               | 10       |
 
-
+SELECT COUNT(reviews.id), neighborhood
+FROM reviews INNER JOIN listings ON reviews.listing_id = listings.id
+GROUP BY neighborhood;
